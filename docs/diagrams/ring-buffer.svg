@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rb"><title id="t-rb">環形緩衝區：生產者寫 head、消費者讀 tail</title>
+<text x="20" y="24" class="t-b">SPSC 環形緩衝區（大小 8）：ISR 只改 head，主程式只改 tail</text>
+<g transform="translate(60 70)">
+<rect x="0" y="0" width="70" height="50" class="box"/><rect x="70" y="0" width="70" height="50" class="box"/>
+<rect x="140" y="0" width="70" height="50" class="box-acc"/><rect x="210" y="0" width="70" height="50" class="box-acc"/><rect x="280" y="0" width="70" height="50" class="box-acc"/><rect x="350" y="0" width="70" height="50" class="box-acc"/>
+<rect x="420" y="0" width="70" height="50" class="box"/><rect x="490" y="0" width="70" height="50" class="box"/>
+<g class="t-on-acc" text-anchor="middle"><text x="175" y="31">A</text><text x="245" y="31">B</text><text x="315" y="31">C</text><text x="385" y="31">D</text></g>
+<g class="t-sm" text-anchor="middle"><text x="35" y="68">[0]</text><text x="105" y="68">[1]</text><text x="175" y="68">[2]</text><text x="245" y="68">[3]</text><text x="315" y="68">[4]</text><text x="385" y="68">[5]</text><text x="455" y="68">[6]</text><text x="525" y="68">[7]</text></g>
+<path d="M175 -26 V-4" class="ln-alt"/><path d="M169 -12 L175 -3 L181 -12" class="ln-alt"/><text x="175" y="-32" class="t-acc" text-anchor="middle">tail（讀）</text>
+<path d="M455 -26 V-4" class="ln-alt"/><path d="M449 -12 L455 -3 L461 -12" class="ln-alt"/><text x="455" y="-32" class="t-acc" text-anchor="middle">head（寫）</text>
+<path d="M560 25 C620 25 620 110 280 110 C-50 110 -40 25 -2 25" class="ln-mute"/><text x="280" y="128" class="t-sm" text-anchor="middle">到尾端後繞回 [0]：index &amp; (SIZE − 1)</text>
+</g>
+<text x="60" y="222" class="t-sm">數量 = head − tail（無號減法，索引溢位仍正確）；先寫資料、再更新 head</text>
+</svg>

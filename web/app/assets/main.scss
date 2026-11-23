@@ -195,6 +195,60 @@ body {
     td { min-width: 120px; }
   }
 
+  // 面試題參考解答（可摺疊）
+  details.qa {
+    margin: 0.75rem 0 1.25rem;
+    border-radius: 16px;
+    border: 1px solid rgb(var(--v-theme-outline-variant));
+    background: rgb(var(--v-theme-surface-container-low));
+    > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.625rem 1rem;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: rgb(var(--v-theme-primary));
+      border-radius: 16px;
+      user-select: none;
+      &::-webkit-details-marker { display: none; }
+      &::before { content: '▸'; display: inline-block; width: 1.25em; transition: transform 0.2s; }
+      &:hover { background: rgba(var(--v-theme-primary), 0.06); }
+    }
+    &[open] > summary::before { transform: rotate(90deg); }
+    &[open] > summary { border-bottom: 1px solid rgb(var(--v-theme-outline-variant)); border-radius: 16px 16px 0 0; }
+    .qa-body { padding: 0.25rem 1.25rem 0.75rem; }
+  }
+
+  // 圖表：SVG 以 class 取用主題色，自動支援深淺色
+  figure.diagram {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgb(var(--v-theme-surface-container-low));
+    border: 1px solid rgb(var(--v-theme-outline-variant));
+    overflow-x: auto;
+    svg { display: block; width: 100%; height: auto; min-width: 560px; max-width: 820px; margin: 0 auto; font-family: var(--app-font); }
+    figcaption { font-size: 0.85rem; color: rgb(var(--v-theme-on-surface-variant)); text-align: center; margin-top: 0.5rem; }
+    .t { fill: rgb(var(--v-theme-on-surface)); font-size: 13px; }
+    .t-sm { fill: rgb(var(--v-theme-on-surface-variant)); font-size: 11px; }
+    .t-b { fill: rgb(var(--v-theme-on-surface)); font-size: 13px; font-weight: 700; }
+    .t-acc { fill: rgb(var(--v-theme-primary)); font-size: 12px; font-weight: 500; }
+    .t-on-acc { fill: rgb(var(--v-theme-on-primary-container)); font-size: 12px; }
+    .t-err { fill: rgb(var(--v-theme-error)); font-size: 12px; font-weight: 500; }
+    .ln { stroke: rgb(var(--v-theme-on-surface)); stroke-width: 1.6; fill: none; }
+    .ln-mute { stroke: rgb(var(--v-theme-outline)); stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
+    .ln-acc { stroke: rgb(var(--v-theme-primary)); stroke-width: 2; fill: none; }
+    .ln-alt { stroke: rgb(var(--v-theme-tertiary)); stroke-width: 2; fill: none; }
+    .ln-err { stroke: rgb(var(--v-theme-error)); stroke-width: 2; fill: none; }
+    .box { fill: rgb(var(--v-theme-surface-container-high)); stroke: rgb(var(--v-theme-outline)); stroke-width: 1; }
+    .box-acc { fill: rgb(var(--v-theme-primary-container)); stroke: rgb(var(--v-theme-primary)); stroke-width: 1; }
+    .box-alt { fill: rgb(var(--v-theme-tertiary-container)); stroke: rgb(var(--v-theme-tertiary)); stroke-width: 1; }
+    .box-sec { fill: rgb(var(--v-theme-secondary-container)); stroke: rgb(var(--v-theme-secondary)); stroke-width: 1; }
+    .fill-acc { fill: rgb(var(--v-theme-primary)); }
+    .fill-ln { fill: rgb(var(--v-theme-on-surface)); }
+  }
+  .diagram-missing { color: rgb(var(--v-theme-error)); }
+
   // 難度標籤
   .lvl {
     display: inline-flex;

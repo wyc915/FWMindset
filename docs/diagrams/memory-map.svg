@@ -1,0 +1,19 @@
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-mm"><title id="t-mm">Cortex-M 4GB 位址空間配置</title>
+<text x="20" y="24" class="t-b">Cortex-M 位址空間：讀寫周邊區的位址 = 操作硬體</text>
+<g transform="translate(140 40)">
+<rect x="0" y="0" width="260" height="34" class="box"/><text x="130" y="22" class="t" text-anchor="middle">系統區（NVIC、SysTick、SCB、除錯）</text>
+<rect x="0" y="34" width="260" height="50" class="box"/><text x="130" y="64" class="t" text-anchor="middle">外部記憶體 / 外部裝置</text>
+<rect x="0" y="84" width="260" height="50" class="box-acc"/><text x="130" y="114" class="t-on-acc" text-anchor="middle">周邊暫存器（GPIO、UART、Timer…）</text>
+<rect x="0" y="134" width="260" height="50" class="box-sec"/><text x="130" y="164" class="t" text-anchor="middle">SRAM（.data .bss heap stack）</text>
+<rect x="0" y="184" width="260" height="50" class="box-alt"/><text x="130" y="214" class="t" text-anchor="middle">Code（Flash：向量表、.text）</text>
+</g>
+<g class="t-sm" text-anchor="end"><text x="130" y="44">0xFFFF_FFFF</text><text x="130" y="78">0xE000_0000</text><text x="130" y="128">0x6000_0000</text><text x="130" y="178">0x4000_0000</text><text x="130" y="228">0x2000_0000</text><text x="130" y="276">0x0000_0000</text></g>
+<g transform="translate(430 120)">
+<path d="M-24 22 H-4" class="ln"/><path d="M-10 16 L-4 22 L-10 28" class="ln"/>
+<rect x="0" y="0" width="300" height="74" rx="10" class="box"/>
+<text x="12" y="22" class="t-b">範例：GPIOA_ODR = 0x4002_0014</text>
+<text x="12" y="44" class="t-sm">*(volatile uint32_t *)0x40020014 |= 1u &lt;&lt; 5;</text>
+<text x="12" y="64" class="t-sm">→ CPU 發出一般寫入 → 匯流排送到 GPIO → PA5 變高</text>
+</g>
+<text x="140" y="292" class="t-sm">位址範圍為 ARM 定義；各晶片在區域內的細部位址請查 Reference Manual 的 Memory map</text>
+</svg>

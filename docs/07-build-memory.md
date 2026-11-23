@@ -1,6 +1,16 @@
-# 06. 建置流程、連結器與記憶體管理
+# 07. 建置流程、連結器與記憶體管理
 
 > **一句話**：韌體沒有作業系統幫你載入程式。**原始碼如何變成燒進 Flash 的二進位檔、變數最後放在哪個位址**，全部由工具鏈與 Linker Script 決定。
+
+**🎯 本章目標**：讀完後你能夠
+
+- 說出原始碼到 .bin 的每個步驟
+- 讀懂一份簡化的 Linker Script
+- 用 `size`、`.map` 分析 Flash / RAM 用量
+- 偵測並估算堆疊用量
+
+**📚 先備**：第 03、04 章｜**⏱ 預估**：4～5 小時
+
 
 ---
 
@@ -42,6 +52,8 @@ startup.s ───────────────────────�
 | `.bss` | 零初始化全域變數 | 不佔 Flash | RAM |
 | heap | 動態配置 | — | RAM |
 | stack | 區域變數 | — | RAM 尾端 |
+
+{{diagram:flash-ram-sections}}
 
 **LMA（Load Memory Address）**：資料存放的位置。**VMA（Virtual/Run Memory Address）**：程式執行時使用的位置。`.data` 的 LMA 在 Flash、VMA 在 RAM，所以開機時要**複製**。
 
@@ -173,7 +185,7 @@ arm-none-eabi-size firmware.elf
 | **West** | Zephyr 的多倉庫管理與建置前端 |
 | **PlatformIO** | 跨平台整合環境，適合學習 |
 | **Bazel** | 大型團隊、可重現建置 |
-| **Yocto / Buildroot** | 嵌入式 Linux 整套系統建置（見第 13 章） |
+| **Yocto / Buildroot** | 嵌入式 Linux 整套系統建置（見第 19 章） |
 
 **交叉編譯（Cross Compile）**：在 x86 電腦上產生 ARM 的程式碼。CMake 透過 **toolchain file** 指定編譯器。
 
@@ -186,8 +198,25 @@ arm-none-eabi-size firmware.elf
 | **SWD / JTAG** | 透過除錯器（ST-Link、J-Link、CMSIS-DAP）燒錄，開發階段主流 |
 | **ROM Bootloader** | 晶片內建（如 STM32 的 System Memory），透過 UART/USB DFU 燒錄 |
 | **USB 隨身碟模式（UF2）** | 拖拉檔案即可燒錄（RP2040、nRF52840 部分開發板） |
-| **自訂 Bootloader + OTA** | 量產後的更新方式（第 07、19 章） |
+| **自訂 Bootloader + OTA** | 量產後的更新方式（第 09、26 章） |
 | **ISP / 燒錄座** | 工廠量產，晶片焊上板子前批次燒錄 |
+
+## 對照你的軟體經驗
+
+| 韌體觀念 | 你熟悉的類比 | 差異（要小心的地方） |
+|---|---|---|
+| Linker Script | 部署設定檔（決定服務放在哪台機器） | 這裡決定每個變數放在哪個實體位址 |
+| 交叉編譯 + Docker 工具鏈 | 多階段 Docker build、CI 建置映像 | 幾乎相同，韌體團隊特別需要你這項能力 |
+| 堆疊溢位 | StackOverflowException | 韌體不會丟例外，而是默默覆寫其他資料 |
+
+## 動手練習
+
+> 標示【PC】只需電腦；標示【板】需要開發板（建議 STM32 Nucleo、Raspberry Pi Pico 2 或 ESP32）。做完再看面試題，記憶效果更好。
+
+1. **【PC】走完編譯流程**：用 `arm-none-eabi-gcc -E / -S / -c` 分別產生 `.i`、`.s`、`.o`，最後連結成 `.elf` 並用 `objcopy` 轉 `.bin`，比較每個檔案。
+2. **【PC】讀 .map 檔**：找出你專案中佔用 Flash 前 5 大的函式與佔用 RAM 前 5 大的變數；試著加入 `printf("%f")`，觀察 Flash 增加多少。
+3. **【板】堆疊著色**：開機時把堆疊區填滿 `0xDEADBEEF`，跑一段時間後用除錯器找出最深被用到的位置，算出實際堆疊用量。
+4. **【PC】`-fstack-usage`**：用此選項編譯，打開 `.su` 檔找出堆疊用量最大的函式。
 
 ---
 

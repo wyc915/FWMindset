@@ -1,0 +1,19 @@
+<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-irq"><title id="t-irq">Cortex-M 中斷進入與返回流程</title>
+<text x="20" y="24" class="t-b">Cortex-M 中斷：硬體自動壓棧，ISR 就是一般 C 函式</text>
+<g transform="translate(20 50)">
+<rect x="0" y="0" width="130" height="64" rx="10" class="box"/><text x="65" y="28" class="t" text-anchor="middle">周邊事件</text><text x="65" y="48" class="t-sm" text-anchor="middle">設定中斷旗標</text>
+<rect x="150" y="0" width="130" height="64" rx="10" class="box"/><text x="215" y="28" class="t" text-anchor="middle">NVIC</text><text x="215" y="48" class="t-sm" text-anchor="middle">比較優先權</text>
+<rect x="300" y="0" width="130" height="64" rx="10" class="box-sec"/><text x="365" y="28" class="t" text-anchor="middle">硬體壓棧</text><text x="365" y="48" class="t-sm" text-anchor="middle">R0–R3 R12 LR PC xPSR</text>
+<rect x="450" y="0" width="130" height="64" rx="10" class="box-acc"/><text x="515" y="28" class="t-on-acc" text-anchor="middle">執行 ISR</text><text x="515" y="48" class="t-on-acc" text-anchor="middle">清旗標、通知</text>
+<rect x="600" y="0" width="120" height="64" rx="10" class="box-sec"/><text x="660" y="28" class="t" text-anchor="middle">硬體出棧</text><text x="660" y="48" class="t-sm" text-anchor="middle">回到原程式</text>
+<g class="ln"><path d="M130 32 H148"/><path d="M280 32 H298"/><path d="M430 32 H448"/><path d="M580 32 H598"/></g>
+<g class="ln"><path d="M142 27 L148 32 L142 37"/><path d="M292 27 L298 32 L292 37"/><path d="M442 27 L448 32 L442 37"/><path d="M592 27 L598 32 L592 37"/></g>
+</g>
+<text x="20" y="152" class="t-b">時間軸</text>
+<path d="M80 190 H250" class="ln-acc"/><text x="165" y="182" class="t-acc" text-anchor="middle">主程式</text>
+<path d="M250 190 V160 H290" class="ln-mute"/><text x="270" y="152" class="t-sm" text-anchor="middle">壓棧 ~12 週期</text>
+<path d="M290 160 H460" class="ln-alt"/><text x="375" y="152" class="t-acc" text-anchor="middle">ISR（越短越好）</text>
+<path d="M460 160 H500 V190" class="ln-mute"/>
+<path d="M500 190 H700" class="ln-acc"/><text x="600" y="182" class="t-acc" text-anchor="middle">主程式繼續</text>
+<text x="80" y="224" class="t-sm">忘記清旗標 → 出棧後立刻再次進入 ISR，主程式永遠跑不到（中斷風暴）</text>
+</svg>

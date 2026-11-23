@@ -1,0 +1,21 @@
+<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-fr"><title id="t-fr">開機時 .data 從 Flash 複製到 RAM、.bss 清零</title>
+<text x="20" y="24" class="t-b">開機時的記憶體搬移：.data 複製、.bss 清零</text>
+<text x="110" y="52" class="t-acc" text-anchor="middle">Flash（非揮發）</text>
+<g transform="translate(40 62)">
+<rect x="0" y="0" width="140" height="36" class="box"/><text x="70" y="23" class="t" text-anchor="middle">.isr_vector</text>
+<rect x="0" y="36" width="140" height="56" class="box"/><text x="70" y="69" class="t" text-anchor="middle">.text 程式碼</text>
+<rect x="0" y="92" width="140" height="36" class="box"/><text x="70" y="115" class="t" text-anchor="middle">.rodata 常數</text>
+<rect x="0" y="128" width="140" height="36" class="box-alt"/><text x="70" y="151" class="t" text-anchor="middle">.data 初始值</text>
+</g>
+<text x="560" y="52" class="t-acc" text-anchor="middle">RAM（揮發）</text>
+<g transform="translate(490 62)">
+<rect x="0" y="0" width="140" height="36" class="box-alt"/><text x="70" y="23" class="t" text-anchor="middle">.data</text>
+<rect x="0" y="36" width="140" height="36" class="box-sec"/><text x="70" y="59" class="t" text-anchor="middle">.bss（清零）</text>
+<rect x="0" y="72" width="140" height="36" class="box"/><text x="70" y="95" class="t" text-anchor="middle">heap ↓</text>
+<rect x="0" y="108" width="140" height="20" class="box" opacity="0.5"/>
+<rect x="0" y="128" width="140" height="36" class="box-acc"/><text x="70" y="151" class="t-on-acc" text-anchor="middle">stack ↑（_estack）</text>
+</g>
+<path d="M182 208 C330 208 340 80 486 80" class="ln-alt"/><path d="M478 74 L487 80 L478 86" class="ln-alt"/>
+<text x="290" y="128" class="t-sm">Reset_Handler 複製（LMA → VMA）</text>
+<text x="40" y="250" class="t-sm">Flash 用量 = text + data；RAM 用量 = data + bss + heap + stack</text>
+</svg>

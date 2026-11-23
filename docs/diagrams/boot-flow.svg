@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-boot"><title id="t-boot">MCU 開機與 Bootloader 流程</title>
+<text x="20" y="24" class="t-b">上電 → Bootloader 驗證 → 應用程式（A/B 更新）</text>
+<g transform="translate(20 50)">
+<rect x="0" y="0" width="120" height="70" rx="10" class="box"/><text x="60" y="30" class="t" text-anchor="middle">上電 / 重置</text><text x="60" y="50" class="t-sm" text-anchor="middle">讀向量表 SP、PC</text>
+<rect x="145" y="0" width="140" height="70" rx="10" class="box-sec"/><text x="215" y="30" class="t" text-anchor="middle">Bootloader</text><text x="215" y="50" class="t-sm" text-anchor="middle">不透過 OTA 更新</text>
+<rect x="310" y="0" width="150" height="70" rx="10" class="box-acc"/><text x="385" y="30" class="t-on-acc" text-anchor="middle">驗證簽章 + 版本</text><text x="385" y="50" class="t-on-acc" text-anchor="middle">防降級</text>
+<rect x="485" y="0" width="120" height="30" rx="8" class="box"/><text x="545" y="20" class="t" text-anchor="middle">Slot A（現行）</text>
+<rect x="485" y="40" width="120" height="30" rx="8" class="box-alt"/><text x="545" y="60" class="t" text-anchor="middle">Slot B（新版）</text>
+<rect x="630" y="0" width="90" height="70" rx="10" class="box"/><text x="675" y="30" class="t" text-anchor="middle">設 VTOR</text><text x="675" y="50" class="t-sm" text-anchor="middle">設 MSP 跳轉</text>
+<g class="ln"><path d="M120 35 H143"/><path d="M285 35 H308"/><path d="M460 35 H483"/><path d="M605 35 H628"/></g>
+</g>
+<text x="20" y="160" class="t-sm">新版標記 test → 開機自我測試 → confirm；未 confirm 就重開 → 自動回到舊版</text>
+<text x="20" y="182" class="t-sm">任何時間點斷電，都必須至少保留一個可開機的完整映像</text>
+</svg>

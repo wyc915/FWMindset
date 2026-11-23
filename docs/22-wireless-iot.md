@@ -1,6 +1,16 @@
-# 16. 無線通訊與 IoT 系統
+# 22. 無線通訊與 IoT 系統
 
 > **一句話**：IoT 韌體 = **感測 + 無線 + 雲端 + 安全 + OTA**。這是軟體工程師轉韌體**最好的切入點**，因為一半的知識（MQTT、雲端、API、資安）你已經會了。
+
+**🎯 本章目標**：讀完後你能夠
+
+- 依距離、速率、功耗選擇無線技術
+- 解釋 BLE 的 GAP / GATT 與連線參數
+- 用 MQTT（QoS、Retained、LWT）設計裝置上下線偵測
+- 畫出裝置到雲端的完整 IoT 架構
+
+**📚 先備**：第 14、16 章｜**⏱ 預估**：8～10 小時
+
 
 ---
 
@@ -144,6 +154,24 @@ Application
 - dBm：0 dBm = 1mW；每 +3dB 功率加倍；每 +10dB 功率 ×10
 - 天線擺放、金屬外殼、人體會嚴重影響距離
 - 產品上市需要**法規認證**：台灣 NCC、美國 FCC、歐盟 CE（RED）、藍牙 SIG 認證；使用**已認證模組**可降低成本
+
+## 對照你的軟體經驗
+
+| 韌體觀念 | 你熟悉的類比 | 差異（要小心的地方） |
+|---|---|---|
+| MQTT | RabbitMQ topic exchange、Kafka topic | Broker 架構相同，QoS 1 = 至少一次，接收端要冪等 |
+| Device Shadow / Twin | 資料庫中的期望狀態 + 回報狀態（類似 K8s spec / status） | 裝置可能長時間離線，最終一致 |
+| 裝置 X.509 憑證 + mTLS | API 的 mTLS、Client Certificate | 私鑰要放在安全硬體裡，且要在工廠配發 |
+| 分批 OTA | 金絲雀部署、漸進式發布 | 失敗的代價是裝置變磚，所以更保守 |
+
+## 動手練習
+
+> 標示【PC】只需電腦；標示【板】需要開發板（建議 STM32 Nucleo、Raspberry Pi Pico 2 或 ESP32）。做完再看面試題，記憶效果更好。
+
+1. **【板】BLE 周邊**：用 ESP32 或 nRF52 建立自訂 GATT Service，提供溫度 Characteristic（Read + Notify），用手機 nRF Connect App 連線並訂閱。
+2. **【板】MQTT 上雲**：用 ESP32 透過 Wi-Fi + TLS 連到 Mosquitto（或 AWS IoT Core），每 10 秒發佈溫度；設定 LWT，拔電後確認收到 `offline`。
+3. **【PC】後端整合（發揮你的強項）**：用 .NET 或 Node.js 訂閱 MQTT，把資料寫入 PostgreSQL / TimescaleDB，再用 Vue 做即時儀表板。
+4. **【PC】量測連線參數影響**：調整 BLE Connection Interval（15ms vs 500ms），比較傳輸延遲與（若有 PPK2）平均電流。
 
 ---
 

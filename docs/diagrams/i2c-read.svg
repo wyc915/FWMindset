@@ -1,0 +1,25 @@
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-i2c"><title id="t-i2c">I2C 時序：START、資料取樣與 STOP，以及讀取暫存器的封包順序</title>
+<text x="20" y="24" class="t-b">I²C 時序：SCL 高時 SDA 必須穩定；SDA 在 SCL 高時變化 = START / STOP</text>
+<text x="20" y="64" class="t">SCL</text><text x="20" y="124" class="t">SDA</text>
+<path d="M70 50 H150 V80 H180 V50 H210 V80 H240 V50 H270 V80 H300 V50 H330 V80 H360 V50 H390 V80 H420 V50 H560 V50 H580 V50 H700" class="ln-acc"/>
+<path d="M70 110 H120 V140 H165 V110 H225 V140 H285 V110 H345 V140 H405 V140 H600 V110 H700" class="ln-alt"/>
+<rect x="110" y="96" width="24" height="58" rx="4" class="box-alt" opacity="0.35"/><text x="122" y="172" class="t-acc" text-anchor="middle">START</text>
+<rect x="588" y="96" width="24" height="58" rx="4" class="box-alt" opacity="0.35"/><text x="600" y="172" class="t-acc" text-anchor="middle">STOP</text>
+<text x="195" y="172" class="t-sm" text-anchor="middle">取樣</text><line x1="195" y1="88" x2="195" y2="150" class="ln-mute"/>
+<text x="255" y="172" class="t-sm" text-anchor="middle">取樣</text><line x1="255" y1="88" x2="255" y2="150" class="ln-mute"/>
+<text x="20" y="208" class="t-b">讀取暫存器：</text>
+<g transform="translate(110 190)">
+<rect x="0" y="0" width="28" height="28" rx="4" class="box-acc"/><text x="14" y="19" class="t-on-acc" text-anchor="middle">S</text>
+<rect x="32" y="0" width="80" height="28" rx="4" class="box"/><text x="72" y="19" class="t" text-anchor="middle">位址+W</text>
+<rect x="116" y="0" width="34" height="28" rx="4" class="box-sec"/><text x="133" y="19" class="t-sm" text-anchor="middle">ACK</text>
+<rect x="154" y="0" width="80" height="28" rx="4" class="box"/><text x="194" y="19" class="t" text-anchor="middle">暫存器</text>
+<rect x="238" y="0" width="34" height="28" rx="4" class="box-sec"/><text x="255" y="19" class="t-sm" text-anchor="middle">ACK</text>
+<rect x="276" y="0" width="28" height="28" rx="4" class="box-acc"/><text x="290" y="19" class="t-on-acc" text-anchor="middle">Sr</text>
+<rect x="308" y="0" width="80" height="28" rx="4" class="box"/><text x="348" y="19" class="t" text-anchor="middle">位址+R</text>
+<rect x="392" y="0" width="34" height="28" rx="4" class="box-sec"/><text x="409" y="19" class="t-sm" text-anchor="middle">ACK</text>
+<rect x="430" y="0" width="70" height="28" rx="4" class="box-alt"/><text x="465" y="19" class="t" text-anchor="middle">資料</text>
+<rect x="504" y="0" width="40" height="28" rx="4" class="box-sec"/><text x="524" y="19" class="t-sm" text-anchor="middle">NACK</text>
+<rect x="548" y="0" width="28" height="28" rx="4" class="box-acc"/><text x="562" y="19" class="t-on-acc" text-anchor="middle">P</text>
+</g>
+<text x="110" y="240" class="t-sm">ACK = 接收方在第 9 個時脈拉低 SDA；讀最後一個 byte 時由 Controller 回 NACK 表示結束</text>
+</svg>

@@ -1,6 +1,16 @@
-# 13. 嵌入式 Linux 與驅動程式
+# 19. 嵌入式 Linux 與驅動程式
 
 > **一句話**：當裝置需要網路、圖形介面、檔案系統或大量運算時，就會用跑 Linux 的 SoC。韌體工程師需要懂**開機鏈、Device Tree、核心驅動、建置系統**。
+
+**🎯 本章目標**：讀完後你能夠
+
+- 描述 Boot ROM → U-Boot → Kernel → init 的開機鏈
+- 撰寫 Device Tree 節點描述一顆 I²C 感測器
+- 說明 Linux 驅動模型（bus / device / driver / probe）
+- 比較 Yocto 與 Buildroot
+
+**📚 先備**：第 09、12、16 章；Linux 基本操作｜**⏱ 預估**：10～15 小時
+
 
 ---
 
@@ -186,6 +196,24 @@ MODULE_LICENSE("GPL");
 | `i2cdetect`、`i2cget`、`spidev_test` | 匯流排測試 |
 | KGDB、JTAG | 核心除錯 |
 | `kdump` | 核心崩潰傾印 |
+
+## 對照你的軟體經驗
+
+| 韌體觀念 | 你熟悉的類比 | 差異（要小心的地方） |
+|---|---|---|
+| Device Tree | `appsettings.json` / K8s YAML：設定與程式分離 | 描述的是硬體，由核心在開機時解析 |
+| Yocto layer / recipe | Dockerfile 分層、套件管理 | 建置整個作業系統，一次建置可能要數小時 |
+| user space / kernel space | 應用程式 vs 作業系統服務 | 驅動錯誤會讓整台機器 Kernel Panic |
+| OTA（SWUpdate / RAUC） | 容器映像版本管理、藍綠部署 | A/B rootfs 切換，失敗自動回滾 |
+
+## 動手練習
+
+> 標示【PC】只需電腦；標示【板】需要開發板（建議 STM32 Nucleo、Raspberry Pi Pico 2 或 ESP32）。做完再看面試題，記憶效果更好。
+
+1. **【板】樹莓派 I²C**：用 `i2cdetect -y 1` 掃描感測器，再用 `i2cget` 讀出 Chip ID。
+2. **【板】Device Tree Overlay**：為感測器寫一個 overlay（使用核心內建驅動，如 `bosch,bme280`），載入後在 `/sys/bus/iio/devices/` 讀到溫度。
+3. **【板】Hello 核心模組**：寫一個 `hello.ko`，`insmod` / `rmmod` 時用 `pr_info` 輸出，用 `dmesg` 查看；再擴充成字元裝置，`cat /dev/hello` 回傳字串。
+4. **【PC】Buildroot 映像**：用 Buildroot 為 QEMU（`qemu_aarch64_virt_defconfig`）建置映像並開機，計算從開機到登入提示的時間。
 
 ---
 

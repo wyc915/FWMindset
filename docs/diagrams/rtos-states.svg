@@ -1,0 +1,13 @@
+<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-rtos"><title id="t-rtos">RTOS 任務狀態轉換</title>
+<text x="20" y="24" class="t-b">RTOS 任務狀態：同一時間只有一個任務在 Running（單核）</text>
+<rect x="90" y="90" width="150" height="56" rx="28" class="box-sec"/><text x="165" y="123" class="t-b" text-anchor="middle">Ready 就緒</text>
+<rect x="480" y="90" width="170" height="56" rx="28" class="box-acc"/><text x="565" y="123" class="t-on-acc" text-anchor="middle">Running 執行中</text>
+<rect x="290" y="196" width="170" height="56" rx="28" class="box-alt"/><text x="375" y="229" class="t-b" text-anchor="middle">Blocked 阻塞</text>
+<rect x="290" y="40" width="170" height="40" rx="20" class="box"/><text x="375" y="65" class="t" text-anchor="middle">Suspended 暫停</text>
+<path d="M240 108 H476" class="ln"/><path d="M468 102 L477 108 L468 114" class="ln"/><text x="358" y="100" class="t-sm" text-anchor="middle">排程器選中（最高優先權）</text>
+<path d="M480 132 H244" class="ln"/><path d="M252 126 L243 132 L252 138" class="ln"/><text x="358" y="150" class="t-sm" text-anchor="middle">被更高優先權搶佔 / 時間片到</text>
+<path d="M565 146 C565 200 520 224 464 224" class="ln"/><path d="M472 218 L463 224 L472 230" class="ln"/><text x="560" y="214" class="t-sm">等待佇列、延遲、鎖</text>
+<path d="M290 224 C200 224 165 200 165 150" class="ln"/><path d="M159 158 L165 148 L171 158" class="ln"/><text x="70" y="214" class="t-sm">事件到達 / 逾時</text>
+<path d="M460 60 H560 V86" class="ln-mute"/><path d="M290 60 H165 V86" class="ln-mute"/>
+<text x="20" y="262" class="t-sm">設計重點：任務大部分時間應在 Blocked（等事件），而不是忙碌輪詢</text>
+</svg>

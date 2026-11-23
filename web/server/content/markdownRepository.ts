@@ -16,6 +16,21 @@ export class MarkdownContentRepository implements ContentRepository {
     private baseURL: string,
   ) {}
 
+  private diagramCache?: Record<string, string>
+
+  /** 讀取 docs/diagrams/*.svg（移除 XML 宣告與空行，避免打斷 Markdown HTML 區塊） */
+  private async loadDiagrams(): Promise<Record<string, string>> {
+    if (this.diagramCache) return this.diagramCache
+    const dir = join(this.docsDir, 'diagrams')
+    const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => f.endsWith('.svg'))
+    const out: Record<string, string> = {}
+    for (const f of files) {
+      const raw = await readFile(join(dir, f), 'utf8')
+      out[f.replace(/\.svg$/, '')] = raw.replace(/<\?xml[^>]*\?>/, '').replace(/\n\s*\n/g, '\n').trim()
+    }
+    return (this.diagramCache = out)
+  }
+
   private async loadDocs(): Promise<RawDoc[]> {
     const files = (await readdir(this.docsDir)).filter((f) => f.endsWith('.md') && f.toLowerCase() !== 'readme.md')
     const docs = await Promise.all(
@@ -45,7 +60,7 @@ export class MarkdownContentRepository implements ContentRepository {
     const idx = docs.findIndex((d) => d.slug === slug)
     if (idx < 0) return null
     const doc = docs[idx]
-    const { html, toc } = renderMarkdown(doc.src, { baseURL: this.baseURL, dropTitle: true })
+    const { html, toc } = renderMarkdown(doc.src, { baseURL: this.baseURL, dropTitle: true, diagrams: await this.loadDiagrams() })
     return {
       ...this.toMeta(doc),
       html,

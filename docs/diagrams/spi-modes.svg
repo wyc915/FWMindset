@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-spi"><title id="t-spi">SPI 四種模式的時脈極性與取樣邊沿</title>
+<text x="20" y="24" class="t-b">SPI 模式：CPOL 決定閒置電位，CPHA 決定第幾個邊沿取樣（● = 取樣點）</text>
+<g class="t"><text x="20" y="70">Mode 0</text><text x="20" y="124">Mode 1</text><text x="20" y="178">Mode 2</text><text x="20" y="232">Mode 3</text></g>
+<g class="t-sm"><text x="20" y="86">CPOL0 CPHA0</text><text x="20" y="140">CPOL0 CPHA1</text><text x="20" y="194">CPOL1 CPHA0</text><text x="20" y="248">CPOL1 CPHA1</text></g>
+<path d="M120 80 H170 V56 H210 V80 H250 V56 H290 V80 H330 V56 H370 V80 H410 V56 H450 V80 H520" class="ln-acc"/>
+<g class="fill-acc"><circle cx="170" cy="56" r="4"/><circle cx="250" cy="56" r="4"/><circle cx="330" cy="56" r="4"/><circle cx="410" cy="56" r="4"/></g>
+<path d="M120 134 H170 V110 H210 V134 H250 V110 H290 V134 H330 V110 H370 V134 H410 V110 H450 V134 H520" class="ln-acc"/>
+<g class="fill-acc"><circle cx="210" cy="134" r="4"/><circle cx="290" cy="134" r="4"/><circle cx="370" cy="134" r="4"/><circle cx="450" cy="134" r="4"/></g>
+<path d="M120 164 H170 V188 H210 V164 H250 V188 H290 V164 H330 V188 H370 V164 H410 V188 H450 V164 H520" class="ln-alt"/>
+<g class="fill-acc"><circle cx="170" cy="188" r="4"/><circle cx="250" cy="188" r="4"/><circle cx="330" cy="188" r="4"/><circle cx="410" cy="188" r="4"/></g>
+<path d="M120 218 H170 V242 H210 V218 H250 V242 H290 V218 H330 V242 H370 V218 H410 V242 H450 V218 H520" class="ln-alt"/>
+<g class="fill-acc"><circle cx="210" cy="218" r="4"/><circle cx="290" cy="218" r="4"/><circle cx="370" cy="218" r="4"/><circle cx="450" cy="218" r="4"/></g>
+<g class="t-sm"><text x="540" y="70">閒置低，上升沿取樣</text><text x="540" y="124">閒置低，下降沿取樣</text><text x="540" y="178">閒置高，下降沿取樣</text><text x="540" y="232">閒置高，上升沿取樣</text></g>
+</svg>
