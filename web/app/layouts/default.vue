@@ -18,7 +18,9 @@ watch(() => route.fullPath, () => {
 })
 
 const title = computed(() => {
-  const c = chapters.value?.find((x) => route.path === `/chapters/${x.slug}`)
+  // GitHub Pages 會導向帶結尾斜線的網址，比對前先去除
+  const path = route.path.replace(/\/$/, "")
+  const c = chapters.value?.find((x) => path === `/chapters/${x.slug}`)
   return c ? c.title : 'FW Mindset'
 })
 
